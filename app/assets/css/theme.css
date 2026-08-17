@@ -1,0 +1,140 @@
+/* ── Layout ── */
+.content-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.app-main {
+  background: transparent;
+}
+
+.app-bar {
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
+}
+
+.app-bar__inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+}
+
+/* ── Global background ── */
+.v-application {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(61, 220, 96, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 100%, rgba(139, 92, 246, 0.12) 0%, transparent 55%),
+    #050505 !important;
+}
+
+/* ── Cards surface override ── */
+.animated-card.v-card {
+  background: linear-gradient(145deg, #111111 0%, #0d0d12 100%) !important;
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.animated-card:hover.v-card {
+  border-color: rgba(61, 220, 96, 0.35);
+}
+
+/* ── Card animations ── */
+.animated-card {
+  --animation-delay: 0ms;
+
+  position: relative;
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  animation: card-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--animation-delay);
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.animated-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    transparent 30%,
+    rgba(61, 220, 96, 0.6) 45%,
+    rgba(139, 92, 246, 0.6) 55%,
+    transparent 70%
+  );
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease, background-position 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.animated-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(61, 220, 96, 0.15),
+    0 0 48px rgba(139, 92, 246, 0.12) !important;
+}
+
+.animated-card:hover::before {
+  opacity: 1;
+  background-position: 0% 0%;
+}
+
+.animated-card--with-image .v-img {
+  overflow: hidden;
+}
+
+.animated-card--with-image .v-img__img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animated-card--with-image:hover .v-img__img {
+  transform: scale(1.1);
+}
+
+.animated-card .v-avatar {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animated-card:hover .v-avatar {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+@keyframes card-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .animated-card:hover {
+    transform: none;
+  }
+
+  .animated-card--with-image:hover .v-img__img,
+  .animated-card:hover .v-avatar {
+    transform: none;
+  }
+}
