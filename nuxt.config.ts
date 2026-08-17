@@ -10,8 +10,14 @@ export default defineNuxtConfig({
     '~/assets/css/theme.css',
   ],
 
+  ssr: false,
+
   app: {
     baseURL: '/rick-and-morty/',
+  },
+
+  nitro: {
+    preset: 'github-pages',
   },
 
   vuetify: {
